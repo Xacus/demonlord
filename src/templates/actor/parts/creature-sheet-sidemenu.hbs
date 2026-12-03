@@ -5,13 +5,13 @@
       <img class="profile-img img-cre" alt="{{actor.name}}" src="{{actor.img}}" title="{{actor.name}}" data-action="editImage"
         data-edit="img" />
     </div>
-    {{#if (and system.characteristics.health.injured (gte ownership 2))}}
+    {{#if (and system.characteristics.health.injured canSee)}}
     <div class="injured-overlay"></div>
     {{/if}}
 
     <div class="sidebar-button frightening">
       <label>
-        <input type="checkbox" name="system.frightening" id="system.frightening" {{checked (and system.frightening (gte ownership 2))}} />
+        <input type="checkbox" name="system.frightening" id="system.frightening" {{checked (and system.frightening canSee)}} />
       </label>
       {{#if isTraitMode2025}}
         <a class="sidebar-button-text" style="transition: filter 0.3s, -webkit-filter 0.3s;" data-tippy-html="{{localize "DL.FrighteningHorrifyingEditor"}}" data-action="openFrighteningHorrifyingEditor">{{localize "DL.CreatureFrightening"}}</a>
@@ -22,7 +22,7 @@
 
     <div class="sidebar-button horrifying">
       <label>
-        <input type="checkbox" name="system.horrifying" id="system.horrifying" {{checked (and system.horrifying (gte ownership 2))}}>
+        <input type="checkbox" name="system.horrifying" id="system.horrifying" {{checked (and system.horrifying canSee)}}>
       </label>
       {{#if isTraitMode2025}}
         <a class="sidebar-button-text" style="transition: filter 0.3s, -webkit-filter 0.3s;" data-tippy-html="{{localize "DL.FrighteningHorrifyingEditor"}}" data-action="openFrighteningHorrifyingEditor">{{localize "DL.CreatureHorrifying"}}</a>
@@ -36,8 +36,8 @@
       <div class="stat-box">
         <div class="text">{{localize "DL.TalentDamage"}}</div>
           <input class="value" name="system.characteristics.health.value"
-            type="{{ifThen (gte ownership 2) 'number' 'text'}}"
-            value="{{ifThen (gte ownership 2) system.characteristics.health.value '?'}}"
+            type="{{ifThen canEdit 'number' 'text'}}"
+            value="{{ifThen canSee system.characteristics.health.value '?'}}"
             data-dtype="Number" placeholder="" />
       </div>
 
@@ -45,7 +45,7 @@
         <div class="text">{{localize "DL.CreatureHealth"}}</div>
         <div class="value-container">
           <input class="value display-value"
-            value="{{ifThen (gte ownership 2) system.characteristics.health.max '?'}}" readonly/>
+            value="{{ifThen canSee system.characteristics.health.max '?'}}" readonly/>
           <input class="value has-base" name="system.characteristics.health.maxBase" type="number" value="{{system.characteristics.health.maxBase}}"
             data-dtype="Number" placeholder="" />
         </div>
@@ -55,7 +55,7 @@
         <div class="text">{{localize "DL.AttributeDefense"}}</div>
         <div class="value-container">
           <input class="value display-value"
-            value="{{ifThen (gte ownership 2) system.characteristics.defense '?'}}" readonly/>
+            value="{{ifThen canSee system.characteristics.defense '?'}}" readonly/>
           <input class="value has-base" name="system.characteristics.defenseBase" type="number"
             value="{{system.characteristics.defenseBase}}" data-dtype="Number" placeholder="" />
         </div>
@@ -65,7 +65,7 @@
         <div class="text">{{localize "DL.CharPower"}}</div>
         <div class="value-container">
           <input class="value display-value"
-            value="{{ifThen (gte ownership 2) system.characteristics.power '?'}}" readonly/>
+            value="{{ifThen canSee system.characteristics.power '?'}}" readonly/>
           <input class="value has-base" name="system.characteristics.powerBase" type="number"
             value="{{system.characteristics.powerBase}}" data-dtype="Number" placeholder="" />
         </div>
@@ -75,7 +75,7 @@
         <div class="text">{{localize "DL.CharSize"}}</div>
         <div class="value-container">
           <input class="value display-value"
-            value="{{ifThen (gte ownership 2) system.characteristics.size '?'}}" readonly/>
+            value="{{ifThen canSee system.characteristics.size '?'}}" readonly/>
           <input class="value has-base" name="system.characteristics.sizeBase" type="text" value="{{system.characteristics.sizeBase}}"
             data-dtype="String" placeholder="" />
         </div>
@@ -85,7 +85,7 @@
         <div class="text">{{localize "DL.CharSpeed"}}</div>
         <div class="value-container">
           <input class="value display-value"
-            value="{{ifThen (gte ownership 2) system.characteristics.speed '?'}}" readonly/>
+            value="{{ifThen canSee system.characteristics.speed '?'}}" readonly/>
           <input class="value has-base" name="system.characteristics.speedBase" type="number"
               value="{{system.characteristics.speedBase}}" data-dtype="Number" placeholder="" />
           </div>
@@ -94,34 +94,34 @@
       <div class="stat-box characteristic">
         <div class="text name" data-key="insanity">{{localize "DL.CreatureInsanity"}}</div>
           <input class="value" name="system.characteristics.insanity.value"
-          type="{{ifThen (or system.characteristics.insanity.immune (lt ownership 2)) "text" "number"}}"
+          type="{{ifThen (or system.characteristics.insanity.immune (not canSee)) "text" "number"}}"
           value="{{ifThen system.characteristics.insanity.immune "-"
-          (ifThen (gte ownership 2) system.characteristics.insanity.value '?')}}"
-          data-dtype="Number" {{disabled (and system.characteristics.insanity.immune (gte ownership 2))}} />
+          (ifThen canSee system.characteristics.insanity.value '?')}}"
+          data-dtype="Number" {{disabled (and system.characteristics.insanity.immune canSee)}} />
       </div>
 
       <div class="stat-box characteristic">
         <div class="text name" data-key="corruption">{{localize "DL.CreatureCorruption"}}</div>
           <input class="value" name="system.characteristics.corruption.value"
-          type="{{ifThen (or system.characteristics.corruption.immune (lt ownership 2) 'text' 'number')}}"
+          type="{{ifThen (or system.characteristics.corruption.immune (not canSee) 'text' 'number')}}"
           value="{{ifThen system.characteristics.corruption.immune "-"
-          (ifThen (gte ownership 2) system.characteristics.corruption.value '?')}}"
-          data-dtype="Number" {{disabled (and system.characteristics.corruption.immune (gte ownership 2))}} />
+          (ifThen canSee system.characteristics.corruption.value '?')}}"
+          data-dtype="Number" {{disabled (and system.characteristics.corruption.immune canSee)}} />
       </div>
 
       <div class="text-box armor">
         <input name="system.armor" type="text"
-          value="{{ifThen (gte ownership 2) system.armor '?'}}"
+          value="{{ifThen canSee system.armor '?'}}"
           data-dtype="String" placeholder="{{localize 'DL.CreatureArmor'}}" />
       </div>
       <div class="text-box speedtraits">
         <input name="system.speedtraits" type="text"
-          value="{{ifThen (gte ownership 2) system.speedtraits '?'}}"
+          value="{{ifThen canSee system.speedtraits '?'}}"
           data-dtype="String" placeholder="{{localize 'DL.CreatureSpeedTraits'}}" />
       </div>
 
     </div>
-  {{#unless (or hideTurnMode (lt ownership 2))}}
+  {{#unless (or hideTurnMode (not canSee))}}
   <div class="char-toggles">
     <div class="turnmode">
       <div class="switch-toggle turn-toggle">
@@ -136,7 +136,7 @@
   </div>
   {{/unless}}
   </div>
-  {{#unless (lt ownership 2)}}
+  {{#unless (not canSee)}}
   <div class="dl-side-tab-container">
     {{#each actor.roles}}
     <div class="dl-side-tab role-edit" data-item-id="{{this.id}}" data-type="role">

@@ -1,7 +1,7 @@
 <aside class="demonlord-v2-actor-sheet-container demonlord-v2-actor-sheet-sidebar-container {{#unless system.isPC}}npc{{/unless}}">
   <div class="sidebar" data-group="dashboard" data-tab="sidebar">
 
-  {{#if (gte ownership 2)}}
+  {{#if canEdit}}
   <div class="switch-toggle pc-toggle">
     <label class="switch" for="{{concat actor.id}}.isPC">
       <input class="toggleInput" type="checkbox" id="{{concat actor.id}}.isPC" name="system.isPC" {{checked system.isPC}}/>
@@ -17,7 +17,7 @@
       data-edit="img" />
   </div>
 
-  {{#if (and system.characteristics.health.injured (gte ownership 2))}}
+  {{#if (and system.characteristics.health.injured canSee)}}
     <div class="injured-overlay"></div>
   {{/if}}
 
@@ -28,10 +28,10 @@
   </div>
 
   <div class="sidebar-button healingratebox" style="cursor: pointer" data-tippy-html="{{localize 'DL.CharHealthHealingRating'}}">
-    <div class="healingrate">{{ifThen (gte ownership 2) system.characteristics.health.healingrate '?'}}</div>
+    <div class="healingrate">{{ifThen canSee system.characteristics.health.healingrate '?'}}</div>
   </div>
 
-    {{#if (gte ownership 2)}}
+    {{#if canEdit}}
     <div class="editBars">
       <a class="bar-edit" data-action="editStatBar" title="{{localize 'DL.ToggleBarView'}}"><i class="fas fa-edit"></i></a>
     </div>
@@ -72,25 +72,25 @@
     <div class="stat-bar health">
       <div class="addDamage">{{localize "DL.TalentDamage"}}</div>
       <div class="healthbar">
-        {{#if (gte ownership 2)}}
+        {{#if canSee}}
         <span class="healthbar-fill"></span>
         {{else}}
         <span class="healthbar-empty"></span>
         {{/if}}
       </div>
-      <div class="healtmax">{{ifThen (gte ownership 2) system.characteristics.health.max '?'}}</div>
-      <div class="damage">{{ifThen (gte ownership 2) system.characteristics.health.value '?'}}</div>
+      <div class="healtmax">{{ifThen canSee system.characteristics.health.max '?'}}</div>
+      <div class="damage">{{ifThen canSee system.characteristics.health.value '?'}}</div>
     </div>
     <div class="stat-bar insanity">
-      <div class={{ifThen (or system.characteristics.insanity.immune (lt ownership 2)) "Insanity" "addInsanity" }}>{{localize "DL.CharInsanity"}}
+      <div class={{ifThen (or system.characteristics.insanity.immune (not canSee)) "Insanity" "addInsanity" }}>{{localize "DL.CharInsanity"}}
       </div>
       <div class="healthbar">
-        <span class={{ifThen (or system.characteristics.insanity.immune (lt ownership 2)) "insanity-empty" "insanity-fill" }}></span>
+        <span class={{ifThen (or system.characteristics.insanity.immune (not canSee)) "insanity-empty" "insanity-fill" }}></span>
       </div>
       {{#unless system.characteristics.insanity.immune}}
-      <div class="insanitymax">{{ifThen (gte ownership 2) system.characteristics.insanity.max '?'}}</div>
-      <div class="insanityvalue">{{ifThen (gte ownership 2) system.characteristics.insanity.value '?'}}</div>
-      {{#if (gte ownership 2)}}
+      <div class="insanitymax">{{ifThen canSee system.characteristics.insanity.max '?'}}</div>
+      <div class="insanityvalue">{{ifThen canSee system.characteristics.insanity.value '?'}}</div>
+      {{#if canEdit}}
         <a class="corruption-roll" data-action="rollFrightened" data-tippy-html="{{localize 'DL.FearRoll'}}"><i class="fa-solid fa-ghost"></i></a>
       {{/if}}
       {{else}}
@@ -98,15 +98,15 @@
       {{/unless}}
     </div>
     <div class="stat-bar corruption">
-      <div class={{ifThen (or system.characteristics.corruption.immune (lt ownership 2)) "Corruption" "addCorruption" }}>{{localize
+      <div class={{ifThen (or system.characteristics.corruption.immune (not canSee)) "Corruption" "addCorruption" }}>{{localize
         "DL.CharCorruption"}}</div>
       <div class="healthbar">
-        <span class={{ifThen (or system.characteristics.corruption.immune (lt ownership 2)) "corruption-empty" "corruption-fill" }}></span>
+        <span class={{ifThen (or system.characteristics.corruption.immune (not canSee)) "corruption-empty" "corruption-fill" }}></span>
       </div>
       {{#unless system.characteristics.corruption.immune}}
-      <div class="corruptionmax">{{ifThen (gte ownership 2) 20 '?'}}</div>
-      <div class="corruptionvalue">{{ifThen (gte ownership 2) system.characteristics.corruption.value '?'}}</div>
-        {{#if (gte ownership 2)}}
+      <div class="corruptionmax">{{ifThen canSee 20 '?'}}</div>
+      <div class="corruptionvalue">{{ifThen canSee system.characteristics.corruption.value '?'}}</div>
+        {{#if canEdit}}
         <a class="corruption-roll" data-action="rollCorruption" data-tippy-html="{{localize 'DL.CharRolCorruption'}}"><i
           class="fas fa-dice-d20"></i></a>
         {{/if}}
@@ -119,23 +119,23 @@
     <div class="char-stats">
       <div class="stat-box defensebox">
         <div class="text defensetext">{{localize "DL.AttributeDefense"}}</div>
-        <div class="value defense">{{ifThen (gte ownership 2) system.characteristics.defense '?'}}</div>
+        <div class="value defense">{{ifThen canSee system.characteristics.defense '?'}}</div>
       </div>
       <div class="stat-box powerbox">
         <div class="text powertext">{{localize "DL.CharPower"}}</div>
-        <div class="value power">{{ifThen (gte ownership 2) system.characteristics.power '?'}}</div>
+        <div class="value power">{{ifThen canSee system.characteristics.power '?'}}</div>
       </div>
       <div class="stat-box sizebox">
         <div class="text speedtext">{{localize "DL.CharSize"}}</div>
-        <div class="value size">{{ifThen (gte ownership 2) system.characteristics.size '?'}}</div>
+        <div class="value size">{{ifThen canSee system.characteristics.size '?'}}</div>
       </div>
       <div class="stat-box speedbox">
         <div class="text speedtext">{{localize "DL.CharSpeed"}}</div>
-        <div class="value speed">{{ifThen (gte ownership 2) system.characteristics.speed '?'}}</div>
+        <div class="value speed">{{ifThen canSee system.characteristics.speed '?'}}</div>
       </div>
     </div>
 
-    {{#if (gte ownership 2)}}
+    {{#if canEdit}}
     <div class="char-toggles">
 
       {{#unless hideFortune}}
@@ -172,7 +172,7 @@
     </div>
     {{/if}}
   </div>
-  {{#unless (lt ownership 2)}}
+  {{#unless (not canSee)}}
   <div class="dl-side-tab-container">
     {{#each actor.transformation}}
       <div class="dl-side-tab transformation-edit" data-item-id="{{this.id}}" data-type="transformation">
