@@ -64,10 +64,13 @@ export default class DLActiveEffect extends foundry.documents.ActiveEffect {
 
   async _preUpdate(changed, options, user) {
     if (this.parent instanceof Actor && changed.disabled === false) {
-      const baseChanges = changed.changes ?? this.toObject().changes;
+      const baseChanges = changed.changes ?? changed.system?.changes ?? this.toObject().changes;
       const { modified, changes } = await this.#resolveDiceRoll(baseChanges);
 
-      if (modified) changed.changes = changes;
+      if (modified) {
+        if (changed.system) changed.system.changes = changes;
+        else changed.changes = changes;
+      }
     }
 
     return super._preUpdate(changed, options, user);
