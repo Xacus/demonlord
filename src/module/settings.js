@@ -1004,4 +1004,12 @@ export const registerSettings = function () {
     type: Boolean,
     config: true,
   })
+  game.settings.register('demonlord', 'resolveFormulaeInActiveEffects', {
+    name: game.i18n.localize('DL.SettingResolveFormulaeInActiveEffects'),
+    hint: game.i18n.localize('DL.SettingResolveFormulaeInActiveEffectsHint'),
+    default: false,
+    scope: 'world',
+    type: Boolean,
+    config: true,
+  })
 }

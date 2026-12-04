@@ -53,23 +53,29 @@ export default class DLActiveEffect extends foundry.documents.ActiveEffect {
   async _preCreate(data, options, user) {
     await super._preCreate(data, options, user);
 
-    if (this.parent instanceof Actor && !this.disabled) {
-      const { modified, changes } = await this.#resolveDiceRoll(
-        this.toObject().changes
-      );
+    if (game.settings.get('demonlord', 'resolveFormulaeInActiveEffects')) {
+    // Resolve dice roll formulae in changes
+      if (this.parent instanceof Actor && !this.disabled) {
+        const { modified, changes } = await this.#resolveDiceRoll(
+          this.toObject().changes
+        );
 
-      if (modified) this.updateSource({ changes });
+        if (modified) this.updateSource({ changes });
+      }
     }
   }
 
   async _preUpdate(changed, options, user) {
-    if (this.parent instanceof Actor && changed.disabled === false) {
-      const baseChanges = changed.changes ?? changed.system?.changes ?? this.toObject().changes;
-      const { modified, changes } = await this.#resolveDiceRoll(baseChanges);
+    if (game.settings.get('demonlord', 'resolveFormulaeInActiveEffects')) {
+    // Resolve dice roll formulae in changes
+      if (this.parent instanceof Actor && changed.disabled === false) {
+        const baseChanges = changed.changes ?? changed.system?.changes ?? this.toObject().changes;
+        const { modified, changes } = await this.#resolveDiceRoll(baseChanges);
 
-      if (modified) {
-        if (changed.system) changed.system.changes = changes;
-        else changed.changes = changes;
+        if (modified) {
+          if (changed.system) changed.system.changes = changes;
+          else changed.changes = changes;
+        }
       }
     }
 
