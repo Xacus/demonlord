@@ -663,6 +663,8 @@
   "DL.SettingOptionalRulesLabel": "Configuración de Reglas Opcionales",
   "DL.SettingReplaceIcons": "Reemplazar iconos por defecto",
   "DL.SettingReplaceIconsHint": "Reemplaza los iconos por defecto al crear un elemento.",
+  "DL.SettingResolveFormulaeInActiveEffects": "Resolver fórmulas de tiradas de dados en Efectos Activos",
+  "DL.SettingResolveFormulaeInActiveEffectsHint": "Tirar y reemplazar el valor de la fórmula de la tirada de dados en Efectos Activos cuando se aplica a un actor.",
   "DL.SettingRollCreaturesToGM": "Muestra las Pruebas de las Criaturas sólo al DJ",
   "DL.SettingRollCreaturesToGMHint": "Cuando haces una Prueba para una criatura se muestra en el chat sólo para el DJ.",
   "DL.SettingShowEncounterDifficulty": "Mostrar Dificultad y Clasificación del Encuentro",
