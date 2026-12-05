@@ -51,6 +51,7 @@ import { activateSocketListener } from "./utils/socket.js"
 import DLCompendiumBrowser from './compendium-browser/compendium-browser.js'
 import TokenRulerDemonLord from "./utils/token-ruler.js"
 import * as rolltable from "./utils/rolltable.js"
+import { capitalize } from './utils/utils'
 
 const { Actors, Items } = foundry.documents.collections //eslint-disable-line no-shadow
 const { ActorSheet, ItemSheet } = foundry.appv1.sheets //eslint-disable-line no-shadow
@@ -238,6 +239,16 @@ Hooks.once('setup', function () {
       if (!importantEffects.includes(statusEffect)) {
         //statusEffect.hud = false
         delete CONFIG.statusEffects[statusEffect]
+      }
+      else
+      {
+        CONFIG.statusEffects[statusEffect].name =  capitalize(game.i18n.localize(statusEffect))
+        CONFIG.statusEffects[statusEffect].hud = true
+        CONFIG.statusEffects[statusEffect].showIcon = 2
+        CONFIG.statusEffects[statusEffect].description = game.i18n.localize('DL.Afflictions' + capitalize(statusEffect))
+        CONFIG.statusEffects[statusEffect].duration = {}
+        CONFIG.statusEffects[statusEffect].statuses = new Set()
+        CONFIG.statusEffects[statusEffect].statuses.add(`${statusEffect}`)
       }
     }
   }
