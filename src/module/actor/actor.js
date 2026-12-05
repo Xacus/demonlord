@@ -1233,7 +1233,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
         changes: [{
           key: 'system.bonuses.challenge.boons.will',
           value: -1,
-          mode: 'add',
+          type: 'add',
         }, ],
         duration : {
           expiry: 'nextChallengeRoll',
@@ -1270,7 +1270,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
             changes: [{
               key: 'system.bonuses.challenge.boons.will',
               value: (target.system.willChallengeRollBanes)*-1,
-              mode: 'add',
+              type: 'add',
             }, ],
             duration : {
               expiry: 'nextChallengeRoll',
@@ -1295,7 +1295,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
             changes: [{
               key: 'system.bonuses.challenge.boons.will',
               value: darkMagicSpellsKnown.length,
-              mode: 'add',
+              type: 'add',
             }, ],
             duration : {
               expiry: 'nextChallengeRoll',
