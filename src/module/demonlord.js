@@ -300,7 +300,7 @@ Hooks.on('updateActor', async (actor, updateData, options) => {
   if (!game.ready || !actor.isOwner) return
   if (Object.keys(updateData).equals(['_id'])) return
   if (actor && updateData && options?.action == 'update' && options?.diff &&  game.settings.get('demonlord', 'damageScrollText')) {
-    const oldHealth = options['demonlord'].oldHealth
+    const oldHealth = options['demonlord']?.oldHealth ?? 0
     const flatChanges = foundry.utils.flattenObject(updateData)
     for (const [key, value] of Object.entries(flatChanges)) {
       if (key === 'system.characteristics.health.value') {
