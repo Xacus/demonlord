@@ -613,7 +613,7 @@ export default class DLBaseActorSheet extends HandlebarsApplicationMixin(ActorSh
                   {
                     key: 'system.bonuses.immune.affliction',
                     value: afflictionId,
-                    mode: 2
+                    type: 2
                   }
                 ]
               }

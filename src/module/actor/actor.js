@@ -1185,6 +1185,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
           stunnedEffect.statuses = new Set([stunnedEffect.id])
           stunnedEffect.duration.units = 'rounds'
           stunnedEffect.duration.value = 1
+          stunnedEffect.duration.expiry = null
           await ActiveEffect.create(stunnedEffect, {
             parent: actor,
           })
@@ -1204,6 +1205,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
       frightenedEffect.statuses = new Set([frightenedEffect.id])
       frightenedEffect.duration.units = 'rounds'
       frightenedEffect.duration.value = newValue
+      frightenedEffect.duration.expiry = null
 
       if (!actor.isImmuneToAffliction('frightened')) {
         await ActiveEffect.create(frightenedEffect, {
@@ -1213,7 +1215,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
     } else {
       const frightenedEffect = actor.effects.find(e => e.statuses?.has('frightened'))
       // Only update effect duration if lasts longer than the current one
-      if ((frightenedEffect.duration.start.round + frightenedEffect.duration.value * 10) < (game.time.worldTime + newValue * 10)) await frightenedEffect.update({ 'duration.value': newValue })
+      if ((frightenedEffect.duration._worldTime + frightenedEffect.duration.secondsRemaining) < (game.time.worldTime + newValue * 10)) await frightenedEffect.update({ 'duration.value': newValue })
       if (!isStunned) await stunnedChallengeRoll()
     }
     if (actor.system.characteristics.insanity.value === actor.system.characteristics.insanity.max) await this.goingMad()
@@ -1231,7 +1233,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
         changes: [{
           key: 'system.bonuses.challenge.boons.will',
           value: -1,
-          mode: 'add',
+          type: 'add',
         }, ],
         duration : {
           expiry: 'nextChallengeRoll',
@@ -1250,6 +1252,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
         frightenedEffect.statuses = new Set([frightenedEffect.id])
         frightenedEffect.duration.value = durationRoll.total
         frightenedEffect.duration.units = 'rounds'
+        frightenedEffect.duration.expiry = null
         await ActiveEffect.create(frightenedEffect, {
           parent: actor,
         })
@@ -1267,7 +1270,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
             changes: [{
               key: 'system.bonuses.challenge.boons.will',
               value: (target.system.willChallengeRollBanes)*-1,
-              mode: 'add',
+              type: 'add',
             }, ],
             duration : {
               expiry: 'nextChallengeRoll',
@@ -1292,7 +1295,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
             changes: [{
               key: 'system.bonuses.challenge.boons.will',
               value: darkMagicSpellsKnown.length,
-              mode: 'add',
+              type: 'add',
             }, ],
             duration : {
               expiry: 'nextChallengeRoll',
@@ -1501,7 +1504,8 @@ async expireEffectsWithSpecialDurations(specialDurations) {
               },
               duration: {
                 value: effect.duration.value,
-                units: effect.duration.units
+                units: effect.duration.units,
+                expiry: null
               },
               description: game.i18n.format('DL.FrightenedYou', {
                 creature: target.actor.name
@@ -1657,6 +1661,7 @@ async expireEffectsWithSpecialDurations(specialDurations) {
               duration : {
                 units : "rounds",
                 value: 6,
+                expiry: null
               },
               flags: {
                 demonlord: {
