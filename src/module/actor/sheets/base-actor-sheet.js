@@ -120,6 +120,8 @@ export default class DLBaseActorSheet extends HandlebarsApplicationMixin(ActorSh
     context.isGM = game.user.isGM
     context.isOwner = this.document.isOwner
     context.ownership = this.actor.getUserLevel()
+    context.canSee = this.actor.getUserLevel() >= 2 || game.user.isGM  // Is observer or GM
+    context.canEdit = this.actor.getUserLevel() >= 3 || game.user.isGM      // Is owner or GM
     context.config = DL
     context.actor = this.document
     context.system = this.document.system
